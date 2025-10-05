@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 600px;">
+      <div class="card-header bg-primary text-white text-center">
+        <h4 class="mb-0">📝 Review for "{{ book.title }}"</h4>
+      </div>
+      <div class="card-body bg-light">
+        <form method="post">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-success w-100 mt-3">Submit Review</button>
+        </form>
+      </div>
+      <div class="card-footer text-center bg-white">
+        <small class="text-muted">Want to explore more? <a href="{% url 'book_list' %}" class="text-primary fw-semibold">Back to Library</a></small>
+      </div>
+    </div>
+  </div>
+{% endblock %}

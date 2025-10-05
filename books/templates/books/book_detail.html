@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg border-0 w-100" style="max-width: 720px;">
+      <div class="card-header bg-primary text-white text-center">
+        <h4 class="mb-0">{{ book.title }}</h4>
+        <p class="mb-0">by {{ book.author }}</p>
+        <span class="badge bg-info mt-2">Category: {{ book.category }}</span>
+      </div>
+
+      <div class="card-body bg-light">
+        <p class="mb-3">{{ book.description }}</p>
+
+        <div class="mb-4">
+          <h5 class="text-success">⭐ Average rating: {{ avg_rating|floatformat:1 }}/5</h5>
+        </div>
+
+        <div class="mb-4">
+          <h5 class="text-dark">🗣️ Reviews</h5>
+          <ul class="list-group">
+            {% for review in book.reviews.all %}
+              <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <strong>{{ review.user.username }}</strong>
+                  <span class="badge bg-dark">{{ review.rating }}/5</span>
+                </div>
+                <p class="mb-1">{{ review.comment }}</p>
+                <small class="text-muted">{{ review.created_at|date:'M d, Y H:i' }}</small>
+              </li>
+            {% empty %}
+              <li class="list-group-item text-muted">No reviews yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="text-center">
+          {% if user.is_authenticated %}
+            <a href="{% url 'add_review' book.pk %}" class="btn btn-primary">Add Review</a>
+          {% else %}
+            <p>
+              <a href="{% url 'login' %}" class="text-primary fw-semibold">Login</a> to add a review.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
